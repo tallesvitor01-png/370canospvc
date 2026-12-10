@@ -13,8 +13,15 @@ export const pageContent = {
     securityImageAlt: 'Selos de compra segura, satisfação garantida e privacidade protegida',
   },
   results: {
-    title: 'Veja o que você pode criar com simples canos de PVC!',
-    items: Array.from({ length: 6 }, (_, index) => ({ src: '', alt: `Placeholder: feedback real autorizado ${index + 1} 400×600`, label: `Feedback real autorizado ${index + 1} 400×600`, ratio: '2:3' as const })),
+    title: 'Veja o que estão dizendo sobre os projetos',
+    items: [
+      { src: '/images/depoimento-patricia-lima.webp', alt: 'Conversa enviada por Patrícia Lima sobre a casinha de PVC que fez para o cachorro', label: 'Depoimento de Patrícia Lima', ratio: '2:3' as const },
+      { src: '/images/depoimento-marcos-almeida.webp', alt: 'Conversa enviada por Marcos Almeida sobre projetos de PVC para casa', label: 'Depoimento de Marcos Almeida', ratio: '2:3' as const },
+      { src: '/images/depoimento-fernanda-martins.webp', alt: 'Conversa enviada por Fernanda Martins sobre um organizador de lavanderia feito com PVC', label: 'Depoimento de Fernanda Martins', ratio: '2:3' as const },
+      { src: '/images/depoimento-rafael-souza.webp', alt: 'Conversa enviada por Rafael Souza sobre um suporte multiuso feito com PVC', label: 'Depoimento de Rafael Souza', ratio: '2:3' as const },
+      { src: '/images/depoimento-carlos-silva.webp', alt: 'Conversa enviada por Carlos Silva sobre um suporte de plantas feito com PVC', label: 'Depoimento de Carlos Silva', ratio: '2:3' as const },
+      { src: '/images/depoimento-andre-nascimento.webp', alt: 'Conversa enviada por André Nascimento sobre um suporte para bicicletas feito com PVC', label: 'Depoimento de André Nascimento', ratio: '2:3' as const },
+    ],
   },
   modulesSection: { title: 'Tudo o que você precisa para começar a fabricar seus próprios produtos!' },
   modules: [
