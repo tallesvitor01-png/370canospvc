@@ -31,15 +31,27 @@ function Price({ data }: { data: { previousPrice: string; installmentCount: numb
 
 function Carousel() {
   const ref = useRef<HTMLDivElement>(null)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [motionEnabled, setMotionEnabled] = useState(true)
   const items = [...pageContent.results.items, ...pageContent.results.items, ...pageContent.results.items]
   const segmentWidth = () => (ref.current?.scrollWidth ?? 0) / 3
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncMotionPreference = () => {
+      setPrefersReducedMotion(media.matches)
+      setMotionEnabled(!media.matches)
+    }
+    syncMotionPreference()
+    media.addEventListener('change', syncMotionPreference)
+    return () => media.removeEventListener('change', syncMotionPreference)
+  }, [])
 
   useEffect(() => {
     const element = ref.current
     if (!element) return
     const initialize = () => element.scrollTo({ left: segmentWidth() })
     initialize()
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let frame = 0
     let previousTime = performance.now()
     const animate = (time: number) => {
@@ -53,16 +65,17 @@ function Carousel() {
     }
     const observer = new ResizeObserver(initialize)
     observer.observe(element)
-    if (!reduceMotion) frame = window.requestAnimationFrame(animate)
+    if (motionEnabled) frame = window.requestAnimationFrame(animate)
     window.addEventListener('resize', initialize)
     return () => {
       if (frame) window.cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener('resize', initialize)
     }
-  }, [])
+  }, [motionEnabled])
 
   return <div className="carousel-wrap">
+    {prefersReducedMotion && <button className="carousel-motion-toggle" type="button" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(enabled => !enabled)}>{motionEnabled ? 'Pausar movimento dos depoimentos' : 'Ativar movimento dos depoimentos'}</button>}
     <div className="carousel" ref={ref} aria-label="Galeria de resultados">
       {items.map((item, index) => <article className="result-card" aria-hidden={index < pageContent.results.items.length || index >= pageContent.results.items.length * 2} key={index}>{placeholder(item)}</article>)}
     </div>
