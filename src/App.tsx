@@ -7,8 +7,16 @@ import { theme } from './config/theme'
 import { withAttributionParams } from './utils/attribution'
 
 const placeholder = (item: MediaItem, priority = false) => item.src ? (
-  <img src={item.src} alt={item.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} />
+  <img src={item.src} alt={item.alt} width={imageDimensions[item.ratio].width} height={imageDimensions[item.ratio].height} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding={priority ? 'sync' : 'async'} />
 ) : <div className="placeholder" role="img" aria-label={item.alt}><span>{item.label}</span><small>{item.ratio === '3:2' ? '1200 × 800' : item.ratio === '3:4' ? '1200 × 1600' : item.ratio === '9:16' ? '1080 × 1920' : item.ratio === '2:3' ? '1200 × 1800' : '1200 × 1200'} • {item.ratio}</small></div>
+
+const imageDimensions: Record<MediaItem['ratio'], { width: number; height: number }> = {
+  '1:1': { width: 1200, height: 1200 },
+  '2:3': { width: 1200, height: 1800 },
+  '3:2': { width: 1200, height: 800 },
+  '3:4': { width: 1200, height: 1600 },
+  '9:16': { width: 1080, height: 1920 },
+}
 
 function Button({ children, onClick, href, kind = 'primary' }: { children: React.ReactNode; onClick?: () => void; href?: string; kind?: 'primary' | 'secondary' }) {
   const className = `button button-${kind}`
@@ -31,8 +39,8 @@ function Price({ data }: { data: { previousPrice: string; installmentCount: numb
 
 function Carousel() {
   const ref = useRef<HTMLDivElement>(null)
-  const items = [...pageContent.results.items, ...pageContent.results.items, ...pageContent.results.items]
-  const segmentWidth = () => (ref.current?.scrollWidth ?? 0) / 3
+  const items = [...pageContent.results.items, ...pageContent.results.items]
+  const segmentWidth = () => (ref.current?.scrollWidth ?? 0) / 2
 
   useEffect(() => {
     const element = ref.current
@@ -42,12 +50,12 @@ function Carousel() {
       const segment = segmentWidth()
       if (!segment) return
       if (!initialized) {
-        element.scrollLeft = segment
+      element.scrollLeft = Math.max(0, segment - element.clientWidth)
         initialized = true
         return
       }
-      const offset = ((element.scrollLeft - segment) % segment + segment) % segment
-      element.scrollLeft = segment + offset
+      const offset = ((element.scrollLeft % segment) + segment) % segment
+      element.scrollLeft = offset + (element.scrollLeft >= segment ? segment : 0)
     }
     initialize()
     let frame = 0
@@ -56,7 +64,7 @@ function Carousel() {
       const segment = segmentWidth()
       if (segment) {
         element.scrollLeft += ((time - previousTime) / 1000) * 75
-        if (element.scrollLeft >= segment * 2) element.scrollLeft -= segment
+        if (element.scrollLeft >= segment) element.scrollLeft -= segment
       }
       previousTime = time
       frame = window.requestAnimationFrame(animate)
@@ -74,7 +82,7 @@ function Carousel() {
 
   return <div className="carousel-wrap">
     <div className="carousel" ref={ref} aria-label="Galeria de resultados">
-      {items.map((item, index) => <article className="result-card" aria-hidden={index < pageContent.results.items.length || index >= pageContent.results.items.length * 2} key={index}>{placeholder(item)}</article>)}
+      {items.map((item, index) => <article className="result-card" aria-hidden={index >= pageContent.results.items.length} key={index}>{placeholder(item)}</article>)}
     </div>
   </div>
 }
@@ -174,4 +182,3 @@ function App() {
 }
 
 export default App
-
