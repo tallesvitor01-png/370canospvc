@@ -32,5 +32,4 @@ footer { padding-block:48px; border-top:1px solid var(--border-soft); background
 .section-guarantee { background:linear-gradient(110deg,var(--cta-dark),var(--cta-color),var(--cta-light)); color:#fff }
 .section-guarantee h2,.section-guarantee p { color:#fff }
 .section-guarantee .guarantee-seal { filter:brightness(0) invert(1) }
-.carousel-motion-toggle { display:block; width:fit-content; max-width:100%; margin:0 auto 16px; padding:8px 16px; border:1px solid rgba(255,255,255,.7); border-radius:999px; background:rgba(255,255,255,.12); color:#fff; font:inherit }
 
