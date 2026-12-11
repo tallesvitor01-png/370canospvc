@@ -27,5 +27,19 @@ export function initializeTracking() {
   document.head.append(script)
 
   fbq('init', tracking.metaPixelId)
-  fbq('track', 'PageView')
+  const eventId = crypto.randomUUID()
+  fbq('track', 'PageView', {}, { eventID: eventId })
+  void fetch('/api/meta-event', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      event_name: 'PageView',
+      event_id: eventId,
+      event_source_url: window.location.href,
+      fbp: document.cookie.match(/(?:^|; )_fbp=([^;]*)/)?.[1],
+      fbc: document.cookie.match(/(?:^|; )_fbc=([^;]*)/)?.[1],
+    }),
+    keepalive: true,
+  }).catch(() => undefined)
 }
+

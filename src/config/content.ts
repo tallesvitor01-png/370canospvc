@@ -1,4 +1,4 @@
-export type MediaItem = { src: string; alt: string; label: string; ratio: '1:1' | '2:3' | '3:2' | '3:4' }
+export type MediaItem = { src: string; alt: string; label: string; ratio: '1:1' | '2:3' | '3:2' | '3:4' | '9:16' }
 export type ProductItem = MediaItem & { eyebrow: string; title: string; description: string }
 
 export const pageContent = {
@@ -8,19 +8,19 @@ export const pageContent = {
     imageAlt: 'Mockup dos 370 projetos com canos de PVC para casa e pets, com módulos e bônus em diferentes dispositivos',
     headline: 'Descubra como canos de PVC podem se transformar em uma nova fonte de renda: 370 projetos para casa e pets na edição 2027!',
     body: 'Aprenda a fabricar diferentes produtos com projetos detalhados, medidas e lista de materiais, e comece a colocar suas primeiras criações em prática em até 7 dias.',
-    ctaLabel: 'Quero acessar os 370 projetos',
+    ctaLabel: 'QUERO COMEÇAR AGORA',
     securityImage: '/images/selos-seguranca-compra.svg',
     securityImageAlt: 'Selos de compra segura, satisfação garantida e privacidade protegida',
   },
   results: {
     title: 'Veja o que estão dizendo sobre os projetos',
     items: [
-      { src: '/images/depoimento-patricia-lima.webp', alt: 'Conversa enviada por Patrícia Lima sobre a casinha de PVC que fez para o cachorro', label: 'Depoimento de Patrícia Lima', ratio: '2:3' as const },
-      { src: '/images/depoimento-marcos-almeida.webp', alt: 'Conversa enviada por Marcos Almeida sobre projetos de PVC para casa', label: 'Depoimento de Marcos Almeida', ratio: '2:3' as const },
-      { src: '/images/depoimento-fernanda-martins.webp', alt: 'Conversa enviada por Fernanda Martins sobre um organizador de lavanderia feito com PVC', label: 'Depoimento de Fernanda Martins', ratio: '2:3' as const },
-      { src: '/images/depoimento-rafael-souza.webp', alt: 'Conversa enviada por Rafael Souza sobre um suporte multiuso feito com PVC', label: 'Depoimento de Rafael Souza', ratio: '2:3' as const },
-      { src: '/images/depoimento-carlos-silva.webp', alt: 'Conversa enviada por Carlos Silva sobre um suporte de plantas feito com PVC', label: 'Depoimento de Carlos Silva', ratio: '2:3' as const },
-      { src: '/images/depoimento-andre-nascimento.webp', alt: 'Conversa enviada por André Nascimento sobre um suporte para bicicletas feito com PVC', label: 'Depoimento de André Nascimento', ratio: '2:3' as const },
+      { src: '/images/depoimento-patricia-lima.webp', alt: 'Conversa enviada por Patrícia Lima sobre a casinha de PVC que fez para o cachorro', label: 'Depoimento de Patrícia Lima', ratio: '9:16' as const },
+      { src: '/images/depoimento-marcos-almeida.webp', alt: 'Conversa enviada por Marcos Almeida sobre projetos de PVC para casa', label: 'Depoimento de Marcos Almeida', ratio: '9:16' as const },
+      { src: '/images/depoimento-fernanda-martins.webp', alt: 'Conversa enviada por Fernanda Martins sobre um organizador de lavanderia feito com PVC', label: 'Depoimento de Fernanda Martins', ratio: '9:16' as const },
+      { src: '/images/depoimento-rafael-souza.webp', alt: 'Conversa enviada por Rafael Souza sobre um suporte multiuso feito com PVC', label: 'Depoimento de Rafael Souza', ratio: '9:16' as const },
+      { src: '/images/depoimento-carlos-silva.webp', alt: 'Conversa enviada por Carlos Silva sobre um suporte de plantas feito com PVC', label: 'Depoimento de Carlos Silva', ratio: '9:16' as const },
+      { src: '/images/depoimento-andre-nascimento.webp', alt: 'Conversa enviada por André Nascimento sobre um suporte para bicicletas feito com PVC', label: 'Depoimento de André Nascimento', ratio: '9:16' as const },
     ],
   },
   modulesSection: { title: 'Tudo o que você precisa para começar a fabricar seus próprios produtos!' },
@@ -37,9 +37,9 @@ export const pageContent = {
   ],
   offersSection: { title: 'Escolha sua oferta e comece a explorar as possibilidades!', paymentSecurityImage: '/images/metodos-pagamento-seguranca.svg', paymentSecurityAlt: 'Métodos de pagamento e selos de compra segura, satisfação garantida e privacidade protegida' },
   offers: {
-    simple: { title: '370 projetos com canos de PVC', items: ['370 projetos para casa e pets', 'Medidas e lista de materiais', 'Instruções de montagem', 'Acesso vitalício ao material'], previousPrice: 'R$ 97,00', installmentCount: 1, installmentValue: 'R$ 27,90', cashValue: '', ctaLabel: 'Quero a oferta simples' },
-    complete: { badge: 'Mais vendido', title: '370 projetos + 3 bônus exclusivos', items: [{ label: 'Os 370 projetos com canos de PVC' }, { label: 'Acesso vitalício' }, { label: 'Bônus 01 — Projetos Exclusivos para Pets', value: 'R$ 19,90' }, { label: 'Bônus 02 — Guia de Acabamento e Montagem', value: 'R$ 17,90' }, { label: 'Bônus 03 — Guia para Precificar e Vender', value: 'R$ 19,90' }], previousPrice: 'R$ 194,00', installmentCount: 1, installmentValue: 'R$ 37,90', cashValue: '', ctaLabel: 'Quero a oferta completa' },
-    popup: { eyebrow: 'Espera! Temos uma condição especial para você!', message: 'Você escolheu a oferta simples, mas antes de finalizar, queremos apresentar uma oportunidade especial. Por apenas R$ 5,00 adicionais, você pode levar os 370 projetos, ter acesso vitalício e ainda receber os 3 bônus exclusivos. É mais conteúdo e mais possibilidades por uma diferença muito pequena!', title: 'Por apenas R$ 5,00 a mais, você pode levar a oferta completa!', previousPrice: 'R$ 37,90', installmentCount: 1, installmentValue: 'R$ 32,90', cashValue: '', ctaLabel: 'Quero aproveitar a oferta completa', secondaryLabel: 'Não, quero ficar com a oferta simples' },
+    simple: { title: '370 projetos com canos de PVC', items: ['370 projetos para casa e pets', 'Medidas e lista de materiais', 'Instruções de montagem', 'Acesso vitalício ao material'], previousPrice: '', installmentCount: 0, installmentValue: '', cashValue: 'R$ 19,90', ctaLabel: 'PROJETOS SIMPLES' },
+    complete: { badge: 'Mais vendido', title: '370 projetos + 3 bônus exclusivos', items: [{ label: 'Os 370 projetos com canos de PVC' }, { label: 'Acesso vitalício' }, { label: 'Bônus 01 — Projetos Exclusivos para Pets', value: 'R$ 19,90' }, { label: 'Bônus 02 — Guia de Acabamento e Montagem', value: 'R$ 17,90' }, { label: 'Bônus 03 — Guia para Precificar e Vender', value: 'R$ 19,90' }], previousPrice: '', installmentCount: 0, installmentValue: '', cashValue: 'R$ 29,90', ctaLabel: 'PROJETOS COMPLETOS' },
+    popup: { eyebrow: '', message: '', title: 'Oferta especial com desconto', previousPrice: '', installmentCount: 0, installmentValue: '', cashValue: 'R$ 22,90', ctaLabel: 'APROVEITAR DESCONTO', secondaryLabel: 'CONTINUAR COM PROJETOS SIMPLES' },
   },
   guarantee: { image: '/images/selo-garantia-7-dias.svg', imageAlt: 'Selo visual da garantia de 7 dias', days: 7, title: 'Você tem 7 dias para conhecer o material sem risco!', body: 'Sabemos que comprar algo pela internet exige confiança. Por isso, sua compra conta com 7 dias de garantia. Você poderá acessar o material, conhecer os projetos e avaliar se ele atende às suas expectativas. Se dentro desse período você decidir que o material não é para você, poderá solicitar o reembolso conforme as condições da garantia. Você não precisa ficar com uma compra que não atendeu às suas expectativas.' },
   faqSection: { title: 'Perguntas frequentes' },
@@ -52,3 +52,4 @@ export const pageContent = {
   ],
   footer: { brand: '370 Projetos com Canos de PVC', copyright: '© 2026 370 Projetos com Canos de PVC' },
 }
+

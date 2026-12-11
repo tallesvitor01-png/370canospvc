@@ -18,3 +18,18 @@ footer { padding-block:48px; border-top:1px solid var(--border-soft); background
 @media (max-width:359px) { .button { padding:18px 24px; font-size:18px } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important } }
 
+.hero-highlight { display:inline; padding:.02em .16em; border-radius:.12em; background:var(--cta-color); color:#fff }
+.section-results { background:linear-gradient(110deg,var(--cta-dark),var(--cta-color),var(--cta-light)) }
+.section-results h2 { color:#fff }
+.result-card { aspect-ratio:9/16 }
+.result-card img { object-fit:contain }
+.carousel { scroll-behavior:auto }
+.section-modules .content-card,.section-bonuses .content-card { border-color:rgba(255,255,255,.22); background:linear-gradient(135deg,var(--cta-dark),var(--cta-color)); color:#fff }
+.section-modules .content-card h3,.section-modules .content-card p,.section-modules .accordion-trigger,.section-modules .accordion-panel p,.section-bonuses .content-card h3,.section-bonuses .content-card p,.section-bonuses .content-card>s { color:#fff }
+.section-modules .accordion-trigger { border-color:rgba(255,255,255,.35) }
+.section-modules .accordion-trigger svg { color:#fff }
+.section-modules .card-tag,.section-bonuses .card-tag { background:linear-gradient(110deg,#064d25,#087a36,#159447); color:#fff }
+.section-guarantee { background:linear-gradient(110deg,var(--cta-dark),var(--cta-color),var(--cta-light)); color:#fff }
+.section-guarantee h2,.section-guarantee p { color:#fff }
+.section-guarantee .guarantee-seal { filter:brightness(0) invert(1) }
+
